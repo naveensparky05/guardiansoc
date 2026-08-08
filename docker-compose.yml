@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  aegisops-soc:
+    build: .
+    container_name: aegisops_ai_soc
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - HOST=0.0.0.0
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/agents')\" || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
